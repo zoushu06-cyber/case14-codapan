@@ -15,7 +15,7 @@
     --line:#E3E4E1;
     --stage:#0D0E0F;
     --accent:#ff6900;
-    --max:1620px;
+    --max:1400px;
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{-webkit-text-size-adjust:100%}
@@ -32,7 +32,7 @@
 
   /* ---------- Header ---------- */
   header{
-    padding:56px 0 32px;
+    padding:56px 0 40px;
     display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,460px);
     gap:40px;align-items:end;
   }
@@ -48,106 +48,48 @@
   .sub{font-size:14px;letter-spacing:.06em;color:var(--ink-2)}
   .desc{color:var(--ink-2);font-size:13px;line-height:1.85;padding-bottom:6px}
 
-  /* ---------- Layout: main player + right vertical rail ---------- */
-  .layout{
-    display:grid;grid-template-columns:minmax(0,1fr) 210px;
-    gap:18px;align-items:stretch;
+  /* ---------- 2-column grid ---------- */
+  .grid{
+    display:grid;grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:36px 24px;
   }
-  .main{min-width:0}
-  .rail{position:relative;min-width:0}
+  .item .item-head{
+    display:flex;align-items:baseline;gap:12px;
+    padding:0 2px 12px;
+  }
+  .item .idx{
+    font-size:12px;color:var(--accent);font-weight:600;
+    letter-spacing:.1em;font-variant-numeric:tabular-nums;flex:0 0 auto;
+  }
+  .item .title{font-size:16px;font-weight:600;letter-spacing:-.01em}
+  .item .file{
+    font-size:11px;color:var(--ink-3);letter-spacing:.04em;
+    margin-left:auto;font-variant-numeric:tabular-nums;white-space:nowrap;
+  }
 
-  /* ---------- Stage ---------- */
-  .stage{
-    position:relative;
-    background:var(--stage);
-    border-radius:3px;overflow:hidden;
-    aspect-ratio:16/9;width:100%;
+  .frame{
+    position:relative;width:100%;max-width:100%;
+    height:0;padding-bottom:56.25%;
+    background:var(--stage);border-radius:4px;overflow:hidden;
   }
-  .stage iframe{
+  .frame iframe{
     position:absolute;inset:0;width:100%;height:100%;border:0;
-    background:var(--stage);display:block;z-index:1;
   }
-  /* 封面过渡层：切换时先盖住，iframe 加载完成后淡出 */
-  .stage .poster{
-    position:absolute;inset:0;z-index:2;
-    background:#000 center/cover no-repeat;
-    transition:opacity .35s ease;pointer-events:none;
-  }
-  .stage .poster.hide{opacity:0}
-
-  /* nav arrows */
-  .nav{
-    position:absolute;top:50%;transform:translateY(-50%);
-    width:46px;height:46px;border-radius:50%;
-    background:rgba(18,18,18,.55);color:#fff;border:1px solid rgba(255,255,255,.22);
-    display:flex;align-items:center;justify-content:center;
-    cursor:pointer;transition:background .2s ease;z-index:3;
-  }
-  .nav:hover{background:rgba(18,18,18,.82)}
-  .nav svg{width:20px;height:20px}
-  .nav.prev{left:16px}
-  .nav.next{right:16px}
-
-  /* ---------- Caption ---------- */
-  .caption{
-    display:flex;align-items:baseline;justify-content:space-between;
-    gap:20px;padding:18px 2px 0;
-  }
-  .caption .title{font-size:16px;font-weight:600;letter-spacing:-.01em}
-  .caption .title small{
-    font-weight:400;color:var(--ink-3);font-size:12px;
-    margin-right:12px;letter-spacing:.08em;font-variant-numeric:tabular-nums;
-  }
-  .counter{font-size:12px;color:var(--ink-3);letter-spacing:.1em;font-variant-numeric:tabular-nums;white-space:nowrap}
-
-  /* ---------- Filmstrip ---------- */
-  .filmstrip{
-    position:absolute;inset:0;
-    display:flex;flex-direction:column;gap:10px;
-    overflow-y:auto;overflow-x:hidden;
-    padding:2px 4px 2px 2px;scrollbar-width:thin;
-  }
-  .filmstrip::-webkit-scrollbar{width:5px}
-  .filmstrip::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
-  .thumb{
-    position:relative;background:var(--surface);
-    border:1px solid var(--line);border-radius:2px;overflow:hidden;
-    cursor:pointer;padding:0;text-align:left;transition:border-color .2s ease,transform .2s ease;
-    flex:0 0 auto;
-  }
-  .thumb:hover{border-color:#B9BCB8;transform:translateY(-1px)}
-  .thumb.active{border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
-  .thumb .img{
-    aspect-ratio:16/9;background:#E7E7E4 center/cover no-repeat;display:block;
-  }
-  .thumb .meta{padding:7px 8px 8px;display:flex;align-items:baseline;gap:7px}
-  .thumb .idx{font-size:10px;color:var(--ink-3);letter-spacing:.1em;font-variant-numeric:tabular-nums;flex:0 0 auto}
-  .thumb .name{font-size:11px;color:var(--ink);line-height:1.35;min-width:0;
-    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .thumb.active .idx{color:var(--accent);font-weight:600}
-  .thumb.active .name{color:var(--accent);font-weight:600}
 
   /* ---------- Footer ---------- */
   footer{
-    margin-top:44px;padding-top:22px;border-top:1px solid var(--line);
+    margin-top:56px;padding-top:22px;border-top:1px solid var(--line);
     display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
     font-size:12px;color:var(--ink-3);
   }
 
   @media(max-width:820px){
     body{padding:0 16px 56px}
-    header{padding:42px 0 26px;grid-template-columns:1fr;gap:14px}
+    header{padding:44px 0 30px;grid-template-columns:1fr;gap:14px}
     .desc{padding-bottom:0}
-    .layout{grid-template-columns:1fr}
-    .rail{height:auto}
-    .filmstrip{position:static;display:grid;grid-template-columns:repeat(2,1fr);
-      gap:10px;overflow:visible;padding:0;margin-top:20px}
-    .thumb .meta{display:block;padding:9px 10px 10px}
-    .thumb .name{white-space:normal;line-height:1.45;
-      display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-    .nav{width:38px;height:38px}
-    .nav.prev{left:8px}.nav.next{right:8px}
-    .stage{border-radius:2px}
+    .grid{grid-template-columns:1fr;gap:30px}
+    .item .file{display:none}
+    .frame{border-radius:3px}
   }
 </style>
 </head>
@@ -163,31 +105,7 @@
     <p class="desc">用镜头和节奏讲一个关于产品的短故事。从分镜、拍摄到剪辑、调色与合成，把功能点变成可被记住的画面与节拍。</p>
   </header>
 
-  <div class="layout">
-  <div class="main">
-
-  <div class="stage" id="stage">
-    <iframe id="player" title="视频播放器" allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe>
-    <div class="poster" id="poster"></div>
-    <button class="nav prev" id="prev" aria-label="上一个">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>
-    </button>
-    <button class="nav next" id="next" aria-label="下一个">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg>
-    </button>
-  </div>
-
-  <div class="caption">
-    <div class="title"><small id="capIdx">01 / 07</small><span id="capName">精优达产品讲解视频</span></div>
-    <div class="counter">CASE 14 — MOTION REEL</div>
-  </div>
-
-  </div><!-- /main -->
-
-  <div class="rail">
-    <div class="filmstrip" id="filmstrip"></div>
-  </div>
-  </div><!-- /layout -->
+  <div class="grid" id="grid"></div>
 
   <footer>
     <span>短视频剪辑、产品宣传片 · 分镜 / 节奏 / 成片</span>
@@ -197,61 +115,32 @@
 </div>
 
 <script>
-  // 顺序沿用用户提供的 CodaPan 嵌入代码顺序；poster 复用展示站封面图
+  // 7 个 CodaPan 嵌入播放器，每行 2 个平铺
   const CLIPS = [
-    { id:'RdzEA0fOAhHn', poster:'covers/00.jpg', name:'精优达产品讲解视频' },
-    { id:'2zMXiripPcab', poster:'covers/06.webp', name:'W 系列酒店筒灯产品演示' },
-    { id:'BVjzdmKbVQpa', poster:'covers/05.webp', name:'轨道射灯产品演示' },
-    { id:'fh63wMrszaUL', poster:'covers/01.jpg',  name:'3855 产品 3D 渲染视频' },
-    { id:'arJSRboCHcim', poster:'covers/04.webp', name:'3855 内外置 gobo 版 2.0 产品演示' },
-    { id:'YJbBayZlgRJo', poster:'covers/03.webp', name:'KP Series Micro-LED 投影镜头宣传片' },
-    { id:'8vYctLppPKxl', poster:'covers/02.jpg',  name:'投影镜头系列 3D 渲染视频' }
+    { id:'RdzEA0fOAhHn', name:'精优达产品讲解视频',              file:'精优达视频2' },
+    { id:'2zMXiripPcab', name:'W 系列酒店筒灯产品演示',          file:'06-w-series-downlight' },
+    { id:'BVjzdmKbVQpa', name:'轨道射灯产品演示',                file:'05-track-spotlight' },
+    { id:'fh63wMrszaUL', name:'3855 产品 3D 渲染视频',           file:'01-3855-3d-render' },
+    { id:'arJSRboCHcim', name:'3855 内外置 gobo 版 2.0 产品演示', file:'04-3855-gobo-20' },
+    { id:'YJbBayZlgRJo', name:'KP Series Micro-LED 投影镜头宣传片', file:'03-kp-series-microled' },
+    { id:'8vYctLppPKxl', name:'投影镜头系列 3D 渲染视频',         file:'02-lens-family-3d-render' }
   ];
 
-  const player    = document.getElementById('player');
-  const poster    = document.getElementById('poster');
-  const capIdx    = document.getElementById('capIdx');
-  const capName   = document.getElementById('capName');
-  const filmstrip = document.getElementById('filmstrip');
-
-  let index = -1;
+  const grid = document.getElementById('grid');
   const pad = n => String(n).padStart(2,'0');
 
-  const embedUrl = id => 'https://www.codapan.com/s/' + id + '?embed=1&layout=full';
-
-  // build filmstrip
   CLIPS.forEach((c,i)=>{
-    const b = document.createElement('button');
-    b.className = 'thumb';
-    b.innerHTML = '<span class="img" style="background-image:url('+c.poster+')"></span>'+
-                  '<span class="meta"><span class="idx">'+pad(i+1)+'</span>'+
-                  '<span class="name">'+c.name+'</span></span>';
-    b.addEventListener('click',()=>select(i));
-    filmstrip.appendChild(b);
+    const item = document.createElement('div');
+    item.className = 'item';
+    item.innerHTML =
+      '<div class="item-head"><span class="idx">'+pad(i+1)+'</span>'+
+      '<span class="title">'+c.name+'</span><span class="file">'+c.file+'</span></div>'+
+      '<div class="frame"><iframe src="https://www.codapan.com/s/'+c.id+'?embed=1&amp;layout=full" '+
+      'width="100%" height="100%" frameborder="0" allowfullscreen '+
+      'allow="autoplay *; fullscreen *; encrypted-media *; picture-in-picture *" '+
+      'referrerpolicy="strict-origin-when-cross-origin" loading="lazy" title="'+c.name+'"></iframe></div>';
+    grid.appendChild(item);
   });
-
-  player.addEventListener('load',()=>{ poster.classList.add('hide'); });
-
-  function select(i){
-    index = (i + CLIPS.length) % CLIPS.length;
-    const c = CLIPS[index];
-    // 封面盖住 + 显示，随后加载新 iframe
-    poster.style.backgroundImage = 'url(' + c.poster + ')';
-    poster.classList.remove('hide');
-    player.src = embedUrl(c.id);
-    capIdx.textContent = pad(index+1)+' / '+pad(CLIPS.length);
-    capName.textContent = c.name;
-    [...filmstrip.children].forEach((el,k)=>el.classList.toggle('active',k===index));
-  }
-
-  document.getElementById('prev').addEventListener('click',e=>{e.stopPropagation();select(index-1);});
-  document.getElementById('next').addEventListener('click',e=>{e.stopPropagation();select(index+1);});
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowLeft'){ select(index-1); }
-    if(e.key==='ArrowRight'){ select(index+1); }
-  });
-
-  select(0);
 </script>
 <script src="https://www.codapan.com/statics/js/coda-embed.js?v=20260911embedSync1" async></script>
 </body>
